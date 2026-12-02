@@ -23,7 +23,30 @@
     const x = e.clientX || r.left + r.width / 2, y = e.clientY || r.top + r.height / 2;
     b.classList.remove('squish'); void b.offsetWidth; b.classList.add('squish');
     HD.confetti(x, y, 40); total += 40; counter.textContent = total;
+    setTimeout(showTask, 450);
   }
+
+  /* משימת שטח אקראית (מתאימה לכיתה), בלי לחזור על הקודמת */
+  let last = -1;
+  function showTask() {
+    const pool = HD.FIELD_TASKS.map((t, i) => ({ t, i })).filter(x => HD.forGrade(x.t));
+    const opts = pool.filter(x => x.i !== last);
+    const pick = HD.pick(opts.length ? opts : pool);
+    last = pick.i;
+    const m = document.getElementById('taskModal'), t = pick.t;
+    m.querySelector('#mIcon').textContent = t.icon;
+    m.querySelector('#mTitle').textContent = t.title;
+    m.querySelector('#mText').innerHTML = t.text + ' ' + HD.sayBtn(t.text);
+    const done = m.querySelector('#mDone'); done.disabled = false; done.textContent = 'ביצענו! +3 ⭐';
+    m.hidden = false;
+  }
+  const modal = document.getElementById('taskModal');
+  modal.querySelector('#mClose').onclick = () => { modal.hidden = true; };
+  modal.onclick = e => { if (e.target === modal) modal.hidden = true; };
+  modal.querySelector('#mDone').onclick = e => {
+    HD.addStars(3); const r = e.target.getBoundingClientRect(); HD.confetti(r.left + r.width / 2, r.top, 60);
+    setTimeout(() => { modal.hidden = true; }, 700); e.target.disabled = true; e.target.textContent = '✔ כל הכבוד!';
+  };
 
   document.getElementById('donutRain').onclick = () => {
     let k = 0;
