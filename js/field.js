@@ -14,7 +14,7 @@
         <article class="task ${done[idx] ? 'done' : ''}">
           <div class="task-icon">${t.icon}</div>
           <h3>${t.title}</h3>
-          <p>${t.text}</p>
+          <p>${t.text} ${HD.sayBtn(t.text)}</p>
           <button class="btn ${done[idx] ? 'ghost' : ''}" data-i="${idx}">${done[idx] ? '✔ בוצע (לחצו לביטול)' : 'ביצענו! 🎉'}</button>
         </article>`).join('')}</div>`;
     root.querySelectorAll('.task .btn').forEach(b => b.onclick = e => {

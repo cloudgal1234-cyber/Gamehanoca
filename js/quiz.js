@@ -17,11 +17,11 @@
     if (i >= qs.length) return end();
     const q = qs[i];
     root.innerHTML = `
-      <div class="screen-head"><h2>🧠 חידון חנוכה – כיתה ${HD.state.grade === 3 ? "ג'" : "ו'"}</h2>
+      <div class="screen-head"><h2>🧠 חידון חנוכה – כיתה ${HD.state.grade === 1 ? "א'" : "ו'"}</h2>
         <div class="progress"><div style="width:${i / qs.length * 100}%"></div></div>
         <p>שאלה ${i + 1} מתוך ${qs.length} · ניקוד: <b>${score}</b></p></div>
       <div class="quiz-card">
-        <h3 class="question">${q.q}</h3>
+        <h3 class="question">${q.q} ${HD.sayBtn(q.q)}</h3>
         <div class="answers">${q.opts.map((o, k) => `<button class="answer" data-k="${k}">${o.t}</button>`).join('')}</div>
         <div class="feedback" id="fb" hidden></div>
         <button class="btn big" id="next" hidden>${i === qs.length - 1 ? 'לסיכום 🏆' : 'השאלה הבאה ⬅'}</button>

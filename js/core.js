@@ -7,7 +7,7 @@
     set(k, v) { try { localStorage.setItem('hd_' + k, JSON.stringify(v)); } catch (e) {} }
   };
 
-  HD.state = { grade: HD.store.get('grade', 3), stars: HD.store.get('stars', 0) };
+  HD.state = { grade: HD.store.get('grade', 1) === 3 ? 1 : HD.store.get('grade', 1), stars: HD.store.get('stars', 0) };
 
   HD.shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   HD.pick = a => a[Math.floor(Math.random() * a.length)];
@@ -70,6 +70,14 @@
     if (parts.length > 600) parts.splice(0, parts.length - 600);
     if (!raf) raf = requestAnimationFrame(tick);
   };
+
+  /* הקראה בקול – עוזר לתלמידי כיתה א' שעוד לומדים לקרוא */
+  HD.speak = function (text) {
+    try { if (!window.speechSynthesis) return; speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text); u.lang = 'he-IL'; u.rate = .9; speechSynthesis.speak(u); } catch (e) {}
+  };
+  document.addEventListener('click', e => { const b = e.target.closest('[data-say]'); if (b) HD.speak(b.dataset.say.replace(/&quot;/g, '"')); });
+  HD.sayBtn = t => '<button class="say" aria-label="הקראה" data-say="' + String(t).replace(/"/g, '&quot;') + '">🔊</button>';
 
   HD.sufgSvg = (cls) => '<svg class="' + (cls || '') + '" viewBox="0 0 100 100"><use href="#sufg"/></svg>';
 })();

@@ -32,7 +32,7 @@
   function revealHtml() {
     const l = current.l;
     return `<div class="reveal-card" style="--c:${HD.DREIDEL[l].color}"><div class="rl">${l}</div>
-      <div><h3>המשימה שלכם:</h3><p class="rt">${current.text}</p>
+      <div><h3>המשימה שלכם:</h3><p class="rt">${current.text} ${HD.sayBtn(current.text)}</p>
       <button class="btn" id="taskDone">ביצענו! +2 ⭐</button>
       <button class="btn ghost" id="another">משימה אחרת 🔄</button></div></div>`;
   }

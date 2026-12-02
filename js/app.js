@@ -27,7 +27,7 @@
   sel.onchange = () => {
     HD.state.grade = +sel.value; HD.store.set('grade', HD.state.grade);
     Object.values(mods).forEach(m => m.onGradeChange && m.onGradeChange());
-    HD.toast('עברנו לכיתה ' + (HD.state.grade === 3 ? "ג'" : "ו'"));
+    HD.toast('עברנו לכיתה ' + (HD.state.grade === 1 ? "א'" : "ו'"));
   };
 
   document.getElementById('starCount').textContent = HD.state.stars;
