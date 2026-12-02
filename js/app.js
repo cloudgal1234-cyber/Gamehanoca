@@ -14,6 +14,7 @@
 
   function show(name) {
     if (!screens.includes(name)) name = 'home';
+    if (name !== 'donuts') HD.donuts.onHide();
     screens.forEach(s => document.getElementById('screen-' + s).classList.toggle('active', s === name));
     document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.screen === name));
     if (mods[name]) mods[name].onShow();

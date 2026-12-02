@@ -29,7 +29,8 @@
   /* משימת שטח אקראית (מתאימה לכיתה), בלי לחזור על הקודמת */
   let last = -1;
   function showTask() {
-    const pool = HD.FIELD_TASKS.map((t, i) => ({ t, i })).filter(x => HD.forGrade(x.t));
+    if (!document.getElementById('screen-donuts').classList.contains('active')) return;
+    const pool = HD.DONUT_TASKS.map((t, i) => ({ t, i })).filter(x => HD.forGrade(x.t));
     const opts = pool.filter(x => x.i !== last);
     const pick = HD.pick(opts.length ? opts : pool);
     last = pick.i;
@@ -56,5 +57,5 @@
     }, 90);
   };
 
-  HD.donuts = { onShow() { if (!field.children.length) build(); } };
+  HD.donuts = { onHide() { document.getElementById('taskModal').hidden = true; }, onShow() { if (!field.children.length) build(); } };
 })();
